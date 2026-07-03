@@ -1,26 +1,39 @@
+require('dotenv').config();
 const express = require('express');
 const pool = require('./config/db');
-
 const app = express();
-const PORT = 3000;
+const port = process.env.PORT || 5000;
 
-app.get('/api/health', async (req, res) => {
-  try {
+app.get('/api/health', async (req, res) =>
+{
+  try{
     await pool.query('SELECT 1');
+    res.status(200).json
+    (
+    {
+      status:'ok',
+      database:'connected'
+    }
 
-    res.json({
-      status: 'healthy',
-      database: 'connected'
-    });
-  } catch (error) {
-    res.status(500).json({
-      status: 'unhealthy',
-      database: 'disconnected',
-      error: error.message
-    });
+    );
   }
-});
+  catch(error)
+  {
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+    res.status(500).json
+    (
+      {
+        status: 'unhealthy',
+        database:'disconnected',
+        error: error.message || error.code || String(error)
+      }
+    );
+  }
+}
+)
+app.listen(port,()=>
+{
+  console.log(`server running on port ${port}`);
+}
+
+)
