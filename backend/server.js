@@ -2,8 +2,20 @@ require('dotenv').config();
 const express = require('express');
 const pool = require('./config/db');
 const app = express();
-const port = process.env.PORT || 5000;
+const port = process.env.PORT || 3000;
+const propertiesRouter = require('./routes/properties');
 
+app.use((req,res,next)=>
+{
+  const start = Date.now();
+  const timestamp = new Date().toISOString();
+  res.on('finish',()=>{
+    const duration = Date.now()-start;
+    console.log(`${timestamp} ${req.method} ${req.originalUrl} ${res.statusCode} ${duration}ms`);
+  })
+
+    next();
+});
 app.get('/api/health', async (req, res) =>
 {
   try{
@@ -31,6 +43,9 @@ app.get('/api/health', async (req, res) =>
   }
 }
 )
+
+app.use('/api/properties',propertiesRouter);
+
 app.listen(port,()=>
 {
   console.log(`server running on port ${port}`);
