@@ -76,7 +76,7 @@ router.get('/',async(req,res) =>
 
          if(city)
          {
-            conditions.push('LOWER(TRIM(L_City)) = LOWER(TRMI(?))');
+            conditions.push('LOWER(TRIM(L_City)) = LOWER(TRIM(?))');
             values.push(city);
          }
          if (zipcode) 

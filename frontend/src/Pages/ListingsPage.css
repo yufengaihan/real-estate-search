@@ -1,5 +1,17 @@
 .property-grid
 {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(4,1fr);
+    gap: 30px;
+}
+
+.listing-page
+{
+        background-color: rgb(249, 249, 248);
+        padding:10px;
+}
+
+.noresult{
+    text-align:center;
+    padding:80px 20px;
 }

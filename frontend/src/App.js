@@ -8,12 +8,11 @@ function App()
   const [error,setError] = useState(null);
   const[loading,setLoading] = useState(true);
   const [total,setTotal] = useState(0);
-  useEffect(()=>
-  {
-    async function loadProperties()
+
+  async function loadProperties(filters = {})
     {
       try{
-      const data = await fetchProperties();
+      const data = await fetchProperties(filters);
       setProperties(data.results);
       setTotal(data.total);
       }
@@ -27,10 +26,16 @@ function App()
       }
       
     }
+
+  useEffect(()=>
+  {
     loadProperties();
   },[]
 
   )
+
+  
+
   if(loading)
   {
     return <p>loading...</p>;
@@ -41,7 +46,8 @@ function App()
   }
 
   return <ListingsPage properties = {properties}
-  total = {total}/>;
+  total = {total}
+  loadProperties = {loadProperties}/>;
 }
 export default App;
 

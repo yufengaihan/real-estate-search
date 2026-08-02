@@ -143,3 +143,8 @@ vite.config.ts.timestamp-*
 .vite/
 backend/node_modules/
 backend/.env
+
+# Local database dump
+
+rets_property.sql
+rets_openhouse.sql

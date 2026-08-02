@@ -1,0 +1,55 @@
+.filters-container
+{
+    display: flex;
+    gap: 10px;
+    background-color: rgb(255, 255, 255);
+    padding: 30px;
+    border: 1px solid #ddd;
+    width: 80%;
+    margin: 0 auto 40px;
+    border-radius: 15px;
+}
+
+.filters-item
+{
+    flex:1
+}
+.filters-item input
+{
+    width:40%
+}
+.filters-item select
+{
+    width:40%
+}
+label{
+    margin-right: 10px;
+}
+
+.filter-button
+{
+    display: flex;
+    gap: 12px;
+}
+
+.filter-button button {
+    cursor: pointer;
+}
+
+.search-button button
+{
+    background-color: black;
+    color:white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.clear-button button
+{
+    background-color: black;
+    color:white;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
