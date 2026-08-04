@@ -31,30 +31,40 @@ function ListingsPage({properties,total,loadProperties})
         );
         window.scrollTo(0,0);
     }
+    const start = total === 0 ? 0 : (currentPage-1)*itemsPerPage+1;
+    const end = Math.min(currentPage*itemsPerPage,total)
 
     return(
     <div className = 'listing-page'>
         <h1>ListingsPage</h1>
-        <p>Showing {properties.length} of {total} properties</p>
+        <p>Showing {start}-{end} of {total} properties</p>
         <PropertyFilters handleSearch = {handleSearch}/>
         {properties.length===0
         ? (<div className='noresult'>
             No homes match your search.
             Try adjusting your filters or clear them to see more properties.
-            
           </div>)
-        :(<div className = 'property-grid'>
+        :(
+        <>
+        <div className = 'property-grid'>
         {
             properties.map((property)=>
                 <PropertyCard
                 key = {property.L_ListingID}
                 property = {property}
                 />)
-        }         
+        } 
+        </div>
+
         <Pagination pageNumber={pageNumber}
         changePage = {changePage}
         currentPage = {currentPage}/>
-        </div>)
+        </>
+
+        
+        )    
+
+  
 }
     </div>
     )
