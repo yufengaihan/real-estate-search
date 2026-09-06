@@ -1,0 +1,118 @@
+.detail-page {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    color: #1a1a1a;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: 600;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.detail-header {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.detail-price {
+    font-size: 2.2rem;
+    margin: 0 0 0.25rem;
+}
+
+.detail-address {
+    color: #667085;
+    font-size: 1.05rem;
+    margin: 0 0 1.25rem;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.stat {
+    background: #f2f6fc;
+    color: #1a1a1a;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+}
+.stat strong {
+    color: black;
+}
+
+.detail-section {
+    margin-bottom: 2rem;
+}
+.detail-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.description {
+    line-height: 1.7;
+    color: #344054;
+}
+
+.details-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 2rem;
+}
+.details-grid li {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    padding: 0.5rem 0;
+}
+.details-grid li span {
+    color: #667085;
+}
+
+.openhouse-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.openhouse-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    min-width: 12rem;
+}
+.oh-date {
+    font-weight: 600;
+    margin: 0 0 0.25rem;
+}
+.oh-time {
+    color: #667085;
+    margin: 0;
+}
+
+.no-openhouse {
+    color: #667085;
+}
+.detail-error {
+    max-width: 30rem;
+    margin: 5rem auto;
+    text-align: center;
+    padding: 2rem;
+}
+.detail-error h2 {
+    margin-bottom: 0.5rem;
+}
+.detail-error p {
+    color: #667085;
+    margin-bottom: 1.5rem;
+}
