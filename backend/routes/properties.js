@@ -1,12 +1,20 @@
 const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
+const { buildPropertyQuery } = require('../services/propertyQuery');
+
+const SORT_WHITELIST = {
+    price: 'L_SystemPrice',
+    beds: 'L_Keyword2',
+    sqft: 'LM_Int2_3',
+    date: 'ListingContractDate',
+};
 
 router.get('/',async(req,res) =>
 {
     try
     {
-        
+
         const {
             city,
             zipcode,
@@ -59,7 +67,7 @@ router.get('/',async(req,res) =>
         if (baths && !isNonNegativeNumber(baths)) {
         return res.status(400).json({
         message: 'Invalid baths. baths must be a positive number.'
-        }); 
+        });
         }
 
         if(minPrice && maxPrice && Number(minPrice)>Number(maxPrice))
@@ -71,51 +79,33 @@ router.get('/',async(req,res) =>
 
         const limit = parseInt(req.query.limit)||20;
         const offset = parseInt(req.query.offset)||0;
-        const conditions = [];
-        const values = [];
 
-         if(city)
-         {
-            conditions.push('LOWER(TRIM(L_City)) = LOWER(TRIM(?))');
-            values.push(city);
-         }
-         if (zipcode) 
-            {
-             conditions.push('L_Zip = ?');
-             values.push(zipcode);
+        let orderClause = '';
+        if (req.query.sortBy) {
+            const column = SORT_WHITELIST[req.query.sortBy];
+            if (!column) {
+                return res.status(400).json({ message: 'Invalid sortBy value.' });
             }
-
-         if (minPrice) {
-             conditions.push('L_SystemPrice >= ?');
-             values.push(Number(minPrice))
-         }
-
-         if (maxPrice) {
-             conditions.push('L_SystemPrice <= ?');
-             values.push(Number(maxPrice));
-
-         }
-
-        if (beds) {
-             conditions.push('L_Keyword2 >= ?');
-             values.push(Number(beds));
+            const direction = req.query.sortOrder === 'desc' ? 'DESC' : 'ASC';
+            orderClause = `ORDER BY ${column} ${direction}`;
         }
 
-        if (baths) {
-             conditions.push('LM_Dec_3 >= ?');
-             values.push(Number(baths));
-        }
+        // Build a clean filters object, then reuse the SHARED query builder
+        // (same logic used by POST /api/search/natural).
+        const filters = {};
+        if (city) filters.city = city;
+        if (zipcode) filters.zipcode = zipcode;
+        if (minPrice) filters.minPrice = Number(minPrice);
+        if (maxPrice) filters.maxPrice = Number(maxPrice);
+        if (beds) filters.beds = Number(beds);
+        if (baths) filters.baths = Number(baths);
 
-        let whereClause = '';
-        if(conditions.length>0)
-        {
-            whereClause = 'WHERE ' + conditions.join(' AND ');
-        }
+        const { whereClause, values } = buildPropertyQuery(filters);
 
         const[countTotal] = await pool.query(`SELECT COUNT(*) AS total FROM rets_property ${whereClause}`,values);
-        const [data] = await pool.query(`SELECT * FROM rets_property ${whereClause} limit ? offset ?`,[...values, limit, offset]
+        const [data] = await pool.query(`SELECT * FROM rets_property ${whereClause} ${orderClause} limit ? offset ?`,[...values, limit, offset]
         );
-       
+
 
         res.status(200).json({
             total: countTotal[0].total,
