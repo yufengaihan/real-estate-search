@@ -1,53 +1,17 @@
-import {useState,useEffect} from 'react';
-import {fetchProperties} from './api/client';
-import ListingsPage from './Pages/ListingsPage';
-
+import {BrowserRouter,Routes,Route} from 'react-router-dom';
+import ListingsPage from './Pages/ListingsPage'
+import PropertyDetailPage from './Pages/PropertyDetailPage'
+import FavoritesPage from './Pages/FavoritesPage'
 function App()
 {
-  const [properties,setProperties] = useState([]);
-  const [error,setError] = useState(null);
-  const[loading,setLoading] = useState(true);
-  const [total,setTotal] = useState(0);
-
-  async function loadProperties(filters = {})
-    {
-      try{
-      const data = await fetchProperties(filters);
-      setProperties(data.results);
-      setTotal(data.total);
-      }
-      catch(error)
-      {
-        setError(error.message);
-      }
-      finally
-      {
-        setLoading(false);
-      }
-      
-    }
-
-  useEffect(()=>
-  {
-    loadProperties();
-  },[]
-
+  return(
+    <BrowserRouter>
+    <Routes>
+      <Route path = '/' element = {<ListingsPage/>}/>
+      <Route path = '/property/:id/' element = {<PropertyDetailPage/>}/>
+      <Route path = '/favorites' element = {<FavoritesPage/>}/>
+    </Routes>
+    </BrowserRouter>
   )
-
-  
-
-  if(loading)
-  {
-    return <p>loading...</p>;
-  }
-  if(error)
-  {
-    return <p>Error: {error}</p>;
-  }
-
-  return <ListingsPage properties = {properties}
-  total = {total}
-  loadProperties = {loadProperties}/>;
 }
-export default App;
-
+export default App

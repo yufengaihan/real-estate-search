@@ -31,7 +31,7 @@
        return(
        <div className="filters-container">
        <div className = 'filters-item'>
-       <label htmlFor = 'city'>City</label>
+       <label htmlFor = 'city' className = 'label'>City</label>
        <input id = "city"
               type = "text"
               value = {filters.city}
@@ -45,7 +45,7 @@
               </div>
 
        <div className = 'filters-item'>
-       <label htmlFor  = 'ZIPcode'> ZIP code</label>
+       <label htmlFor  = 'ZIPcode' className = 'label'> ZIP code</label>
        <input id = 'ZIPcode'
               type = 'text'
               value = {filters.zipcode}
@@ -58,7 +58,7 @@
        </div>
 
        <div className = 'filters-item'>
-       <label htmlFor = 'minPrice'> minPrice</label>
+       <label htmlFor = 'minPrice' className = 'label'> minPrice</label>
        <input id = 'minPrice'
               type = 'text'
               value = {filters.minPrice}
@@ -69,7 +69,7 @@
        </div>
 
        <div className = 'filters-item'>
-       <label htmlFor = 'maxPrice'> maxPrice</label>
+       <label htmlFor = 'maxPrice' className = 'label'> maxPrice</label>
        <input id = 'maxPrice'
               type = 'text'
               value = {filters.maxPrice}
@@ -80,7 +80,7 @@
        </div>
 
        <div className = 'filters-item'>
-       <label htmlFor = 'beds'> Beds</label>
+       <label htmlFor = 'beds' className = 'label'> Beds</label>
        <select id = 'beds'
               value = {filters.beds}
               onChange = {(event)=>
@@ -98,7 +98,7 @@
        </div>
 
        <div className = 'filters-item'>
-       <label htmlFor = 'baths'> Baths</label>
+       <label htmlFor = 'baths' className = 'label'> Baths</label>
        <select id = 'baths'
               value = {filters.baths}
               onChange = {(event)=>

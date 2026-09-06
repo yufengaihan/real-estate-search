@@ -15,3 +15,73 @@
     text-align:center;
     padding:5rem 1.25rem;
 }
+
+.listing-header {
+    text-align: center;
+    padding: 3rem 1rem 2.5rem;
+    background: linear-gradient(135deg, #1976d2, #0d47a1);
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+.listing-title {
+    font-size: 2.4rem;
+    color: #fff;
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+.listing-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0.4rem 0 0;
+    font-size: 1.05rem;
+}
+.results-count {
+    width: 80%;
+    max-width: 70rem;
+    margin: 0 auto 1rem;
+    color: #667085;
+    font-size: 0.95rem;
+}
+
+.nl-search-bar {
+    text-align: center;
+    margin-bottom: 1.25rem;
+}
+.nl-search-link {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+}
+.nl-search-link:hover {
+    background: #1d4ed8;
+}
+
+.listing-toolbar {
+    width: 80%;
+    max-width: 70rem;
+    margin: 0 auto 1rem;
+    text-align: right;
+}
+.favorites-link {
+    color: #e0245e;
+    text-decoration: none;
+    font-weight: 600;
+}
+.listing-controls {
+    width: 80%;
+    max-width: 70rem;
+    margin: 0 auto 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sort-select {
+    padding: 0.45rem 0.7rem;
+    border: 1px solid #d0d5dd;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
