@@ -1,6 +1,10 @@
+import { useNavigate } from 'react-router-dom';
 import './PropertyCard.css'
+import PropertyImageCarousel from './PropertyImageCarousel';
+import useFavorites from '../hooks/useFavorites';
 function PropertyCard({property})
 {
+    const { isFavorite, toggleFavorite } = useFavorites();
     let photos = [];
     try
     {
@@ -13,11 +17,18 @@ function PropertyCard({property})
     {
         photos = [];
     }
+    const navigate = useNavigate();
     return(
-    <div className = "property-card">
+    <div className = "property-card"
+    onClick={()=>navigate(`/property/${property.L_ListingID}`)}>
+        <button
+            className="favorite-btn"
+            onClick={(e)=>{ e.stopPropagation(); toggleFavorite(property.L_ListingID); }}>
+            {isFavorite(property.L_ListingID) ? '♥' : '♡'}
+        </button>
         {
             photos[0] ?
-            (<img src = {photos[0]} alt = {property.L_Address}/>)
+            (<PropertyImageCarousel photos = {photos} address = {property.L_Address}/>)
             :(<p className = "photo-placeholder"> No photos available</p>)
         }
             <div className = "content">
