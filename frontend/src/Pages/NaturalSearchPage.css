@@ -1,0 +1,42 @@
+.natural-search-bar {
+    width: 70%;
+    max-width: 1000px;
+    margin: 40px auto;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.natural-search-input {
+    flex: 1;
+    height: 52px;
+
+    padding: 0 20px;
+    margin: 0;
+
+    font-size: 16px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    outline: none;
+
+    box-sizing: border-box;
+}
+
+.natural-search-button {
+    height: 52px;
+    padding: 0 28px;
+    margin: 0;
+
+    border: none;
+    border-radius: 12px;
+
+    background-color: #2563eb;
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+}

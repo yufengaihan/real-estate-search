@@ -4,6 +4,10 @@ const pool = require('./config/db');
 const app = express();
 const port = process.env.PORT || 5001;
 const propertiesRouter = require('./routes/properties');
+const searchRouter = require('./routes/search');
+
+// Parse JSON request bodies (required for POST /api/search/natural).
+app.use(express.json());
 
 app.use((req,res,next)=>
 {
@@ -45,6 +49,7 @@ app.get('/api/health', async (req, res) =>
 )
 
 app.use('/api/properties',propertiesRouter);
+app.use('/api/search',searchRouter);
 
 app.listen(port,()=>
 {
