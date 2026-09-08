@@ -23,6 +23,6 @@ The objective of this project is to build a Zillow/Redfin-style property search 
 * Implement property search and filtering functionality
 * Apply software engineering best practices for version control and collaborative development
 
-## 🔄Status
+## ✅ Status
 
-This repository is actively being developed as part of the IDX Exchange Software Engineering Internship Program.
+Completed as part of the IDX Exchange Software Engineering Internship Program, Summer 2026.
