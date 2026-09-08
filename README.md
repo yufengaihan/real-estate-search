@@ -2,6 +2,8 @@
 ## 🚀 Overview
 
 The objective of this project is to build a Zillow/Redfin-style property search application backed by real MLS data. The application includes a React frontend, a Node.js/Express REST API, and a MySQL database running in Docker.
+<img width="1419" height="811" alt="截屏2026-09-07 21 44 36" src="https://github.com/user-attachments/assets/35ab58dc-5039-4f89-b765-e4f9d6a196ab" />
+
 
 ## 🛠 Technical Stack
 
