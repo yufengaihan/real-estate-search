@@ -1,7 +1,7 @@
 import {BrowserRouter,Routes,Route} from 'react-router-dom';
-import ListingsPage from './Pages/ListingsPage'
-import PropertyDetailPage from './Pages/PropertyDetailPage'
-import FavoritesPage from './Pages/FavoritesPage'
+import ListingsPage from './pages/ListingsPage'
+import PropertyDetailPage from './pages/PropertyDetailPage'
+import FavoritesPage from './pages/FavoritesPage'
 function App()
 {
   return(

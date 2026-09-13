@@ -2,25 +2,35 @@ import './NaturalSearchPage.css';
 import {useState} from 'react';
 import {searchNatural} from '../api/client';
 
-function NaturalSearchPage()
+function NaturalSearchPage({onResults})
 {
+    const [query,setQuery] = useState('');
+    const [error,setError] = useState('');
     async function handleSearch()
     {
-        const data = await searchNatural(query);
+        try
+        {
+            const data = await searchNatural(query);
+            onResults(data);
+        }
+        catch(error)
+        {
+            setError(error.message);
+        }
     }
-    const [query,setQuery] = useState('');
     return (
     <div className="natural-search-bar">
         <input 
         className = 'natural-search-input'
         type = "text"
-        placeholder = "Describe the property you'are looking for"
+        placeholder = "Describe the property you're looking for"
         onChange = {(e)=>setQuery(e.target.value)}/>
 
         <button className="natural-search-button" onClick = {handleSearch}>
                 
         Search
         </button>
+        {error && <p className="natural-search-error">{error}</p>}
     </div>
     
 );

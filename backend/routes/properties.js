@@ -3,6 +3,7 @@ const router = express.Router();
 const pool = require('../config/db');
 const { buildPropertyQuery } = require('../services/propertyQuery');
 
+
 const SORT_WHITELIST = {
     price: 'L_SystemPrice',
     beds: 'L_Keyword2',
@@ -90,8 +91,7 @@ router.get('/',async(req,res) =>
             orderClause = `ORDER BY ${column} ${direction}`;
         }
 
-        // Build a clean filters object, then reuse the SHARED query builder
-        // (same logic used by POST /api/search/natural).
+    
         const filters = {};
         if (city) filters.city = city;
         if (zipcode) filters.zipcode = zipcode;
@@ -101,7 +101,6 @@ router.get('/',async(req,res) =>
         if (baths) filters.baths = Number(baths);
 
         const { whereClause, values } = buildPropertyQuery(filters);
-
         const[countTotal] = await pool.query(`SELECT COUNT(*) AS total FROM rets_property ${whereClause}`,values);
         const [data] = await pool.query(`SELECT * FROM rets_property ${whereClause} ${orderClause} limit ? offset ?`,[...values, limit, offset]
         );

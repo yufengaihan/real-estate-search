@@ -56,7 +56,7 @@ function ListingsPage()
   }
   if(error)
   {
-    return <p>Error: {error}</p>;
+    return <p className="listing-error">Error: {error}</p>;
   }
 
 
@@ -68,6 +68,15 @@ function ListingsPage()
               setCurrentPage(1);
               loadProperties(filters);
        }
+
+    function handleNaturalResults(data)
+    {
+        setActiveFilters({});
+        setSort({ sortBy: '', sortOrder: '' });
+        setCurrentPage(1);
+        setProperties(data.results);
+        setTotal(data.total);
+    }
 
     function handleSort(event)
     {
@@ -108,7 +117,7 @@ function ListingsPage()
         <div className="listing-toolbar">
             <Link to="/favorites" className="favorites-link">♥ Favorites ({favorites.length})</Link>
         </div>
-        <NaturalSearchPage/>
+        <NaturalSearchPage onResults={handleNaturalResults}/>
         <PropertyFilters handleSearch = {handleSearch}/>
         <div className="listing-controls">
             <p className="results-count">Showing {start}-{end} of {total} properties</p>

@@ -78,3 +78,12 @@ describe('Pagination component',()=>{
         expect(screen.getAllByText('...')).toHaveLength(2);
     });
 })
+
+describe('Pagination visibility', () => {
+    test('renders nothing when there is only one page', () => {
+        const { container } = render(
+            <Pagination pageNumber={1} currentPage={1} changePage={jest.fn()} />
+        );
+        expect(container).toBeEmptyDOMElement();
+    });
+});

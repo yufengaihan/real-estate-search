@@ -16,7 +16,6 @@ import PropertyMap from '../components/PropertyMap';
     {
     async function loadProperty()
     {
-        // 主数据:房源本身。失败 -> 整页错误(没有它页面没意义)
         try
         {
             const data = await fetchPropertyById(id);
@@ -29,7 +28,6 @@ import PropertyMap from '../components/PropertyMap';
             return;
         }
 
-        // 次要数据:开放看房。失败不影响房源主体,只当没有看房
         try
         {
             const result = await fetchOpenhouse(id);
@@ -77,7 +75,9 @@ import PropertyMap from '../components/PropertyMap';
         
             <PropertyImageGallery photos = {photos} address={property.L_Address}/>
             <div className="detail-header">
-                <h1 className="detail-price">${property.L_SystemPrice}</h1>
+                <h1 className="detail-price">
+  ${Number(property.L_SystemPrice).toLocaleString('en-US', { maximumFractionDigits: 0 })}
+</h1>
                 <p className="detail-address">{property.L_Address}, {property.L_City}, {property.L_State} {property.L_Zip}</p>
 
                 <div className="stats">

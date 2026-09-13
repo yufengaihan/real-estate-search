@@ -31,16 +31,6 @@ async function fetchProperties(filters = {})
     params.append("baths", filters.baths);
     }
 
-    if (filters.sortBy)
-    {
-    params.append("sortBy", filters.sortBy);
-    }
-
-    if (filters.sortOrder)
-    {
-    params.append("sortOrder", filters.sortOrder);
-    }
-
     if(filters.limit!==undefined)
     {
         params.append('limit',filters.limit);
@@ -85,8 +75,7 @@ async function fetchOpenhouse(id)
     return response.json();
 }
 
-// Natural-language search: POST the free-text query, get back
-// { results, total, interpretedFilters, message? }.
+
 async function searchNatural(query)
 {
     const response = await fetch('/api/search/natural', {
@@ -95,7 +84,6 @@ async function searchNatural(query)
         body: JSON.stringify({ query }),
     });
 
-    // Try to read the body either way so we can surface the server's message.
     const data = await response.json().catch(() => ({}));
 
     if (!response.ok) {
