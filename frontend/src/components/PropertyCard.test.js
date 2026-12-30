@@ -29,7 +29,7 @@ beforeEach(() => {
 describe('PropertyCard', () => {
     test('renders the property price, location and stats', () => {
         renderCard();
-        expect(screen.getByText(/\$750000/)).toBeInTheDocument();
+        expect(screen.getByText(/\$750,000/)).toBeInTheDocument();
         expect(screen.getByText(/Austin/)).toBeInTheDocument();
         expect(screen.getByText(/3 Beds/)).toBeInTheDocument();
         expect(screen.getByText(/2 Baths/)).toBeInTheDocument();
@@ -38,7 +38,7 @@ describe('PropertyCard', () => {
 
     test('clicking the card navigates to the detail page', () => {
         renderCard();
-        fireEvent.click(screen.getByText(/\$750000/));
+        fireEvent.click(screen.getByText(/\$750,000/));
         expect(mockNavigate).toHaveBeenCalledWith('/property/123');
     });
 
