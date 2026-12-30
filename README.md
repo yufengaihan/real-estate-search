@@ -8,13 +8,6 @@ Users can browse paginated listings, filter by city / ZIP / price / beds / baths
 sort results, open a detail page with a photo gallery and an embedded map, save
 favorites, and (with an Anthropic API key) search in plain English.
 
-## Screenshot
-
-![Listings page](docs/screenshot.png)
-
-> _Add a screenshot at `docs/screenshot.png` — run the app (see setup below) and
-> capture the listings page._
-
 ## Tech stack
 
 | Layer        | Technology            | Version |
@@ -66,27 +59,31 @@ cd idx-project
 ### 2. Start MySQL in Docker
 
 ```bash
-docker run --name idx-mysql \
-  -e MYSQL_ROOT_PASSWORD=your_mysql_password \
-  -e MYSQL_DATABASE=idx \
+docker run --name idx-mysql-local \
+  -e MYSQL_ROOT_PASSWORD=<choose-a-password> \
+  -e MYSQL_DATABASE=rets \
   -p 3306:3306 \
   -d mysql:8
 ```
 
 ### 3. Import the data
 
-The two MLS dumps live in the repo root. Import them into the `idx` database
+The MLS data comes from the IDX Exchange internship program and is **not included
+in this repository** (the dump files are git-ignored). If you have the two dump
+files, place `rets_property.sql` and `rets_openhouse.sql` in the repo root and run
 (the property dump is large, so this takes a few minutes):
 
 ```bash
-docker exec -i idx-mysql mysql -uroot -pyour_mysql_password idx < rets_property.sql
-docker exec -i idx-mysql mysql -uroot -pyour_mysql_password idx < rets_openhouse.sql
+docker exec -i idx-mysql-local mysql -uroot -p rets < rets_property.sql
+docker exec -i idx-mysql-local mysql -uroot -p rets < rets_openhouse.sql
 ```
+
+(`-p` with no value makes MySQL prompt for the password.)
 
 ### 4. (Optional) Add performance indexes
 
 ```bash
-docker exec -i idx-mysql mysql -uroot -pyour_mysql_password idx < backend/db/indexes.sql
+docker exec -i idx-mysql-local mysql -uroot -p rets < backend/db/indexes.sql
 ```
 
 See `backend/docs/PERFORMANCE.md` for why these indexes matter.
@@ -280,24 +277,22 @@ npm run test:coverage
 cd frontend && CI=true npm test -- --coverage --watchAll=false
 ```
 
-Coverage highlights: backend routes ~94% statements (`properties.js` ~92%,
-`search.js` 100%); frontend `Pagination` and `PropertyFilters` 100%,
-`PropertyCard` ~83% — all above the 70% target.
+Measured line coverage (last run):
 
-## Known issues & future improvements
+| Area     | Tests | Line coverage | Notes |
+| -------- | ----- | ------------- | ----- |
+| Backend  | 36    | ~93%          | routes and services, MySQL pool mocked |
+| Frontend | 21    | ~32%          | components and API client covered; page-level components are not yet tested |
+
+Frontend page components (`ListingsPage`, `PropertyDetailPage`,
+`NaturalSearchPage`, `FavoritesPage`) have no tests yet; adding them is the main
+remaining testing work.
+
+## Known issues
 
 - **Natural-language search needs Anthropic credits.** The frontend wiring and
   backend endpoint are complete, but with an unfunded API key the request returns
   a `503`; the search bar surfaces that message and the rest of the app is
   unaffected. Add credits and it works with no code change.
-- **No docker-compose yet.** MySQL is started with a manual `docker run`. A
-  `docker-compose.yml` that also loads the dumps on first boot would make setup
-  one command.
-- **Large SQL dumps are committed.** `rets_property.sql` is ~600 MB; moving the
-  seed data to Git LFS or an external download would slim the repo.
-- **Photo data is dirty.** Some `L_Photos` values are malformed JSON; the UI
-  parses defensively and falls back to a placeholder, but the underlying data is
-  not cleaned.
-- **Future:** map clustering for many results, saved-search alerts, server-side
-  auth for favorites (currently stored per-browser in `localStorage`), and image
-  lazy-loading for faster listing pages.
+- **Seed data is not included.** The MLS dumps are IDX program data and are
+  git-ignored, so a fresh clone cannot reproduce the database without them.
